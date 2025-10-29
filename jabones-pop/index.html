@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jabones POP - Artesanales y Naturales</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Font Awesome para íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+        <script>
+        // Tema claro/oscuro funcional
+        document.addEventListener('DOMContentLoaded', function() {
+            const btnTema = document.getElementById('btnTema');
+            const body = document.body;
+            function aplicarTema() {
+                const tema = localStorage.getItem('pop_tema') || 'claro';
+                if (tema === 'oscuro') {
+                    body.classList.add('tema-oscuro');
+                    btnTema.innerHTML = '<i class="fas fa-sun"></i> Claro';
+                } else {
+                    body.classList.remove('tema-oscuro');
+                    btnTema.innerHTML = '<i class="fas fa-moon"></i> Oscuro';
+                }
+            }
+            btnTema.addEventListener('click', function() {
+                const actual = localStorage.getItem('pop_tema') || 'claro';
+                localStorage.setItem('pop_tema', actual === 'claro' ? 'oscuro' : 'claro');
+                aplicarTema();
+            });
+            aplicarTema();
+        });
+        </script>
+    <!-- Botón de tema claro/oscuro en la parte superior izquierda -->
+    <!-- Botón de tema claro/oscuro en la parte superior izquierda, pequeño y funcional -->
+    <div id="tema-container" style="position:fixed;top:14px;left:14px;z-index:9999;">
+        <button id="btnTema" style="background:#fff;color:#333;border:1.5px solid #e91e63;border-radius:50%;padding:6px 10px;font-size:1em;font-weight:bold;cursor:pointer;box-shadow:0 2px 8px #e91e6322;width:36px;height:36px;display:flex;align-items:center;justify-content:center;">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+        <script>
+        // Tema claro/oscuro funcional y pequeño
+        document.addEventListener('DOMContentLoaded', function() {
+            const btnTema = document.getElementById('btnTema');
+            const body = document.body;
+            function aplicarTema() {
+                const tema = localStorage.getItem('pop_tema') || 'claro';
+                if (tema === 'oscuro') {
+                    body.classList.add('tema-oscuro');
+                    btnTema.innerHTML = '<i class="fas fa-sun"></i>';
+                } else {
+                    body.classList.remove('tema-oscuro');
+                    btnTema.innerHTML = '<i class="fas fa-moon"></i>';
+                }
+            }
+            btnTema.addEventListener('click', function() {
+                const actual = localStorage.getItem('pop_tema') || 'claro';
+                localStorage.setItem('pop_tema', actual === 'claro' ? 'oscuro' : 'claro');
+                aplicarTema();
+            });
+            aplicarTema();
+        });
+        </script>
+    <!-- BARRA SUPERIOR -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <div class="contact-info">
+                    <span><i class="fas fa-phone"></i> +591 76543210</span>
+                    <span><i class="fas fa-envelope"></i> hola@jabonespop.com</span>
+                </div>
+                <div class="promo-text">🎉 Envío gratis en Cochabamba por compras mayores a 100 Bs</div>
+                <div class="user-access">
+                    <i class="fas fa-user"></i> Mi Cuenta
+                    <button class="btn-registro-menu" style="margin-left:12px; background:#e91e63; color:#fff; border:none; border-radius:8px; padding:6px 16px; font-weight:bold; cursor:pointer;">Regístrate</button>
+                </div>
+            </div>
+        </div>
+    </div>
+            <!-- Modal de Registro -->
+            <div id="modalRegistro" class="modal-registro">
+                <div class="modal-content">
+                    <span class="close" id="closeRegistro">&times;</span>
+                    <h2>Crear cuenta</h2>
+                    <form id="formRegistro">
+                        <div class="form-group">
+                            <label for="nombreRegistro">Nombre</label>
+                            <input type="text" id="nombreRegistro" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="correoRegistro">Correo electrónico</label>
+                            <input type="email" id="correoRegistro" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="passwordRegistro">Contraseña</label>
+                            <input type="password" id="passwordRegistro" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmarPassword">Confirmar contraseña</label>
+                            <input type="password" id="confirmarPassword" required>
+                        </div>
+                        <button type="submit" class="btn-registro">Registrarse</button>
+                        <div id="mensajeRegistro" class="mensaje-registro"></div>
+                    </form>
+                </div>
+            </div>
+
+    <!-- NAVEGACIÓN -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <!-- Logo -->
+                <div class="logo">
+                    <div class="logo-main">POP</div>
+                    <div class="logo-sub">JABONES<br>ARTESANALES</div>
+                </div>
+
+                <!-- Menú Desktop -->
+                <ul class="nav-menu">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#productos">Productos</a></li>
+                        <li><a href="#" id="btnSobreNosotras">Sobre Nosotras</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+
+                <!-- Iconos -->
+                <div class="nav-icons">
+                    <i class="fas fa-search"></i>
+                    <div class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </div>
+                    <button class="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Menú Mobile -->
+            <div class="mobile-menu">
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#historia">Nuestra Historia</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SECCIÓN HERO -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>
+                        <span class="gradient-text">JABONES ARTESANALES</span><br>
+                        <span class="dark-text">NATURALES</span>
+                    </h1>
+                    <p>Hechos a mano por Daniela y Estef. Ingredientes naturales bolivianos para cuidar tu piel con amor.</p>
+                    <button class="btn-primary">¡QUIERO PROBARLOS! 🧼</button>
+                </div>
+                <div class="hero-image">
+                    <div class="product-card-hero">
+                        <div class="soap-emoji">🧼</div>
+                        <div class="card-label">
+                            <div class="label-title">POP</div>
+                            <div class="label-subtitle">JABONES ARTESANALES</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+        <div class="container">
+            Inicio &gt; Productos &gt; <span class="active">Jabones Artesanales</span>
+        </div>
+    </div>
+
+    <!-- SECCIÓN DE PRODUCTOS -->
+    <section class="products" id="productos">
+        <div class="container">
+            <h2 class="section-title gradient-text">Nuestros Jabones 🌈</h2>
+            <div class="products-grid">
+                <!-- Producto 1 -->
+                <div class="product-card">
+                    <div class="product-image">🟣</div>
+                    <h3>Jabón de Lavanda</h3>
+                    <div class="product-footer">
+                        <span class="price">Bs.25</span>
+                        <i class="fas fa-heart wishlist"></i>
+                    </div>
+                    <button class="btn-add-cart">Añadir al Carrito</button>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="product-card">
+                    <div class="product-image">🌸</div>
+                    <h3>Jabón de Rosa Mosqueta</h3>
+                    <div class="product-footer">
+                        <span class="price">Bs.30</span>
+                        <i class="fas fa-heart wishlist"></i>
+                    </div>
+                    <button class="btn-add-cart">Añadir al Carrito</button>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="product-card">
+                    <div class="product-image">🌼</div>
+                    <h3>Jabón de Manzanilla</h3>
+                    <div class="product-footer">
+                        <span class="price">Bs.25</span>
+                        <i class="fas fa-heart wishlist"></i>
+                    </div>
+                    <button class="btn-add-cart">Añadir al Carrito</button>
+                </div>
+
+                <!-- Producto 4 -->
+                <div class="product-card">
+                    <div class="product-image">🌿</div>
+                    <h3>Jabón de Eucalipto</h3>
+                    <div class="product-footer">
+                        <span class="price">Bs.28</span>
+                        <i class="fas fa-heart wishlist"></i>
+                    </div>
+                    <button class="btn-add-cart">Añadir al Carrito</button>
+                </div>
+
+                <!-- Producto 5 -->
+                <div class="product-card">
+                    <div class="product-image">🍃</div>
+                    <h3>Jabón de Muña Andina</h3>
+                    <div class="product-footer">
+                        <span class="price">Bs.30</span>
+                        <i class="fas fa-heart wishlist"></i>
+                    </div>
+                    <button class="btn-add-cart">Añadir al Carrito</button>
+                </div>
+
+                <!-- Producto 6 -->
+                <div class="product-card">
+                    <div class="product-image">🌻</div>
+                    <h3>Jabón de Calendula</h3>
+                    <div class="product-footer">
+                        <span class="price">Bs.32</span>
+                        <i class="fas fa-heart wishlist"></i>
+                    </div>
+                    <button class="btn-add-cart">Añadir al Carrito</button>
+                </div>
+
+                <!-- Producto 7 -->
+                <div class="product-card">
+                    <div class="product-image">🥥</div>
+                    <h3>Jabón de Coco</h3>
+                    <div class="product-footer">
+                        <span class="price">Bs.25</span>
+                        <i class="fas fa-heart wishlist"></i>
+                    </div>
+                    <button class="btn-add-cart">Añadir al Carrito</button>
+                </div>
+
+                <!-- Producto 8 -->
+                <div class="product-card">
+                    <div class="product-image">🍯</div>
+                    <h3>Jabón de Avena y Miel</h3>
+                    <div class="product-footer">
+                        <span class="price">Bs.35</span>
+                        <i class="fas fa-heart wishlist"></i>
+                    </div>
+                    <button class="btn-add-cart">Añadir al Carrito</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN NUESTRA HISTORIA -->
+    <section class="historia" id="historia">
+        <div class="container">
+            <h2 class="section-title">Nuestra Historia 💕</h2>
+            <div class="historia-content">
+                <p>
+                    Somos <strong>Daniela y Estef</strong>, dos amigas que estudiamos Bellas Artes en la UMSS de Cochabamba. 
+                    En 2021, cansadas de los jabones con químicos agresivos, decidimos crear nuestros propios jabones naturales 
+                    en la cocina de casa.
+                </p>
+                <p>
+                    Después de muchas noches de prueba y error, nació <strong>Jabones POP</strong>: productos artesanales, 
+                    naturales y hechos con amor para cuidar tu piel. Cada jabón lleva un pedacito de nuestra pasión por el arte 
+                    y el bienestar natural. 🌿✨
+                </p>
+            </div>
+        </div>
+    </section>
+            <!-- Modal Sobre Nosotras -->
+            <div id="modalSobreNosotras" class="modal-historia-pop">
+                <div class="historia-pop">
+                    <span class="close-historia-pop" id="closeSobreNosotras">&times;</span>
+                    <h2 class="titulo-historia">La Historia de Jabones POP</h2>
+                            <div class="fotos-creadoras fotos-creadoras-grande">
+                                <div class="foto-creadora-block">
+                                    <img src="../imagenes/daniela.jpeg" alt="Daniela" class="foto-creadora-grande">
+                                    <div class="nombre-creadora">Daniela</div>
+                                </div>
+                                <div class="foto-creadora-block">
+                                    <img src="../imagenes/estef.jpeg" alt="Estef" class="foto-creadora-grande">
+                                    <div class="nombre-creadora">Estef</div>
+                                </div>
+                            </div>
+                            <div class="bloques-historia-pop">
+                                <div class="bloque-historia color1">
+                                    <h3>Todo empezó una tarde de abril del 2021 en Cochabamba...</h3>
+                                    <p>Daniela y Estef, dos estudiantes de Bellas Artes de la UMSS, se juntaron en la casa de Dani para hacer la tarea de escultura. <span class="resaltado">Entre charlas y mates</span>, surgió una conversación que cambiaría todo: ambas tenían problemas con su piel por los jabones que compraban en el mercado.</p>
+                                </div>
+                                <div class="bloque-historia color2">
+                                    <h3>Un Experimento en la Cocina</h3>
+                                    <p><span class="frase">"¿Y si hacemos nuestros propios jabones?"</span> - dijo Estef medio en broma, mientras buscaba en su celular recetas naturales. Dani, siempre curiosa y atrevida, respondió: <span class="frase">"Dale, probemos este fin de semana nomás"</span>.<br>
+                                    Ese sábado, con ingredientes comprados en el mercado La Cancha (aceite de coco, miel, avena y un poco de lavanda), se metieron a la cocina de la mamá de Dani. <span class="resaltado">El primer intento fue un desastre total</span>: el jabón no cuajaba, olía raro y terminó directo a la basura. Pero en lugar de rendirse, se rieron tanto que decidieron intentarlo de nuevo.</p>
+                                </div>
+                                <div class="bloque-historia color3">
+                                    <h3>Los Primeros Jabones que Sí Salieron</h3>
+                                    <p>Después de ver tutoriales en YouTube hasta las 2 de la mañana y gastar casi todo su mesada del mes, lograron hacer sus primeros 10 jabones decentes. Eran simples, pero naturales y olían increíble. Los probaron ellas, luego sus amigas de la U, después sus familias... y todos pedían más.<br>
+                                    <span class="frase">"Che, deberían vender estos"</span> - les dijo un día un compañero del taller de cerámica. Y ahí fue cuando Estef, con su ojo artístico, empezó a diseñar formas más bonitas y Dani investigó más sobre propiedades de plantas bolivianas como la manzanilla, eucalipto y muña.</p>
+                                </div>
+                                <div class="bloque-historia color4">
+                                    <h3>La Primera Venta Real</h3>
+                                    <p>En la Feria de Emprendimientos de la Universidad, en septiembre del 2021, armaron su mesita con un cartel pintado a mano que decía <span class="resaltado">"Jabones POP"</span>. Llevaron 30 jabones, nerviosísimas. <span class="frase">"¿Y si nadie compra?"</span> - pensaban.<br>
+                                    Se vendieron todos en 3 horas. La gente no solo compraba, sino que les preguntaba sus redes sociales, pedía jabones personalizados, les contaba sus problemas de piel. Ese día se dieron cuenta de que esto podía ser algo más grande.</p>
+                                </div>
+                                <div class="bloque-historia color5">
+                                    <h3>El Crecimiento (Entre Clases y Pedidos)</h3>
+                                    <p>Combinar la universidad con el emprendimiento no fue fácil. Había días en que Estef terminaba un proyecto a las 11 PM y se iba corriendo a casa de Dani a preparar jabones hasta las 3 AM para entregar pedidos al día siguiente. O cuando Dani se saltaba clases para ir a buscar ingredientes al mercado.<br>
+                                    Hubo momentos difíciles: pedidos que salieron mal, clientes que no entendían que los jabones artesanales tardan en estar listos, semanas donde casi no les quedaba para el pasaje porque habían invertido todo en materiales. Pero siempre se apoyaban: <span class="frase">"Tranqui, ya va a salir"</span> - se decían la una a la otra.</p>
+                                </div>
+                                <div class="bloque-historia color6">
+                                    <h3>Jabones POP Hoy</h3>
+                                    <p>Hoy, en 2025, Jabones POP es conocido en Cochabamba y están empezando a llegar pedidos desde La Paz y Santa Cruz. Siguen siendo las mismas dos chicas que estudiaron juntas en Bellas Artes, pero ahora con un pequeño taller en la zona de Alalay y una comunidad de clientes que confían en su trabajo.</p>
+                                </div>
+                            </div>
+                            <div class="valores-pop">
+                                <h3>Lo que nos hace diferentes:</h3>
+                                <ul>
+                                    <li>✅ 100% artesanal - Cada jabón lo hacemos nosotras, a mano</li>
+                                    <li>✅ Ingredientes naturales bolivianos - Muña, manzanilla, quinua, calendula</li>
+                                    <li>✅ Diseños únicos - El toque artístico de Bellas Artes en cada pieza</li>
+                                    <li>✅ Sin químicos agresivos - Lo mismo que usamos en nuestra piel</li>
+                                    <li>✅ Hecho con cariño cochabambino - De estudiantes para la comunidad</li>
+                                </ul>
+                            </div>
+                            <div class="bloque-cita-pop">
+                                <blockquote>
+                                    “Empezamos queriendo solucionar nuestro problema y terminamos creando algo que ayuda a muchos. Eso nos llena de orgullo”
+                                    <br>
+                                    <span class="autoras-cita">- Dani & Estef, creadoras de Jabones POP</span>
+                                </blockquote>
+                            </div>
+                            <div class="bloque-mensaje-final">
+                                <p>Si estás buscando jabones naturales, hechos con amor y arte cochabambino, nos encuentras en nuestras redes.<br>
+                                <span class="mensaje-final">¡Apoyemos lo nuestro!</span></p>
+                            </div>
+                </div>
+            </div>
+
+    <!-- SECCIÓN CONTACTO -->
+    <section class="contacto" id="contacto">
+        <div class="container">
+            <h2 class="section-title gradient-text">Contáctanos 💌</h2>
+            <form class="contact-form" id="contactForm">
+                <div class="form-row">
+                    <input type="text" placeholder="Tu nombre" required>
+                    <input type="email" placeholder="Tu correo" required>
+                </div>
+                <input type="tel" placeholder="Tu teléfono (opcional)">
+                <textarea placeholder="Tu mensaje" rows="5" required></textarea>
+                <button type="submit" class="btn-primary">Enviar Mensaje 📨</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Columna 1: Ubicaciones -->
+                <div class="footer-column">
+                    <h3>📍 Ubicaciones</h3>
+                    <div class="location">
+                        <p class="location-name">Cochabamba - Centro</p>
+                        <p class="location-address">Av. Heroínas #234</p>
+                        <p class="location-phone">📱 76543210</p>
+                    </div>
+                    <div class="location">
+                        <p class="location-name">Cochabamba - Norte</p>
+                        <p class="location-address">Zona Alalay, Calle 5 #890</p>
+                        <p class="location-phone">📱 71234567</p>
+                    </div>
+                </div>
+
+                <!-- Columna 2: Enlaces -->
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="#">Mi Cuenta</a></li>
+                        <li><a href="#">Carrito</a></li>
+                        <li><a href="#">Ofertas</a></li>
+                        <li><a href="#">Preguntas Frecuentes</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Información -->
+                <div class="footer-column">
+                    <h3>Información</h3>
+                    <ul>
+                        <li><a href="#">Sobre Nosotras</a></li>
+                        <li><a href="#">Ingredientes Naturales</a></li>
+                        <li><a href="#">Envíos</a></li>
+                        <li><a href="#">Términos y Condiciones</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 4: Redes Sociales -->
+                <div class="footer-column">
+                    <h3>Síguenos 💕</h3>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">📘</a>
+                        <a href="#" class="social-icon">📷</a>
+                        <a href="#" class="social-icon">🎵</a>
+                    </div>
+                    <p class="social-handle">@jabonespop.bo</p>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p>© 2025 Todos los derechos reservados - Jabones POP | Hecho con 💕 por Daniela y Estef</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón WhatsApp Flotante -->
+    <a href="https://wa.me/59176543210" class="whatsapp-float" target="_blank">
+        💬
+    </a>
+
+    <!-- Modal Carrito -->
+    <div id="cartModal" class="cart-modal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.4);z-index:9999;justify-content:center;align-items:center;">
+        <div style="background:#fff;padding:30px 20px;border-radius:20px;max-width:400px;width:90%;position:relative;">
+            <button id="closeCartModal" style="position:absolute;top:10px;right:10px;font-size:22px;background:none;border:none;cursor:pointer;">&times;</button>
+            <h2 class="section-title gradient-text">🛒 Tu Carrito</h2>
+            <div id="cartModalContainer"></div>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>

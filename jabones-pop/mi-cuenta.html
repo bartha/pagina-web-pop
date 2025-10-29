@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Cuenta - Jabones POP</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- BARRA SUPERIOR -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <div class="contact-info">
+                    <span><i class="fas fa-phone"></i> +591 76543210</span>
+                    <span><i class="fas fa-envelope"></i> hola@jabonespop.com</span>
+                </div>
+                <div class="promo-text">🎉 Envío gratis en Cochabamba por compras mayores a 100 Bs</div>
+                <div class="user-access">
+                    <i class="fas fa-user"></i> <a href="mi-cuenta.html" style="color: white; text-decoration: none;">Mi Cuenta</a>
+                    <button class="btn-registro-menu" style="margin-left:12px; background:#e91e63; color:#fff; border:none; border-radius:8px; padding:6px 16px; font-weight:bold; cursor:pointer;">Regístrate</button>
+                </div>
+            </div>
+        </div>
+    </div>
+            <!-- Modal de Registro -->
+            <div id="modalRegistro" class="modal-registro">
+                <div class="modal-content">
+                    <span class="close" id="closeRegistro">&times;</span>
+                    <h2>Crear cuenta</h2>
+                    <form id="formRegistro">
+                        <div class="form-group">
+                            <label for="nombreRegistro">Nombre</label>
+                            <input type="text" id="nombreRegistro" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="correoRegistro">Correo electrónico</label>
+                            <input type="email" id="correoRegistro" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="passwordRegistro">Contraseña</label>
+                            <input type="password" id="passwordRegistro" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmarPassword">Confirmar contraseña</label>
+                            <input type="password" id="confirmarPassword" required>
+                        </div>
+                        <button type="submit" class="btn-registro">Registrarse</button>
+                        <div id="mensajeRegistro" class="mensaje-registro"></div>
+                    </form>
+                </div>
+            </div>
+
+    <!-- NAVEGACIÓN -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <a href="index.html" style="text-decoration: none;">
+                        <div class="logo-main">POP</div>
+                        <div class="logo-sub">JABONES<br>ARTESANALES</div>
+                    </a>
+                </div>
+
+                <ul class="nav-menu">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="tienda.html">Tienda</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="sobre-nosotros.html">Sobre Nosotras</a></li>
+                    <li><a href="mi-cuenta.html" class="active">Mi Cuenta</a></li>
+                </ul>
+
+                <div class="nav-icons">
+                    <i class="fas fa-search"></i>
+                    <div class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </div>
+                    <button class="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="index.html">Inicio</a> &gt; <span class="active">Mi Cuenta</span>
+        </div>
+    </div>
+
+    <section class="account-section">
+        <div class="container">
+            <div class="account-forms">
+                <!-- Formulario de Login -->
+                <div class="login-form">
+                    <h2>Iniciar Sesión</h2>
+                    <form>
+                        <input type="email" placeholder="Correo electrónico" required>
+                        <input type="password" placeholder="Contraseña" required>
+                        <button type="submit" class="btn-primary">Entrar</button>
+                        <a href="#" class="forgot-password">¿Olvidaste tu contraseña?</a>
+                    </form>
+                </div>
+                <!-- Formulario de Registro -->
+                <div class="register-form">
+                    <h2>Crear Cuenta</h2>
+                    <form>
+                        <input type="text" placeholder="Nombre completo" required>
+                        <input type="email" placeholder="Correo electrónico" required>
+                        <input type="password" placeholder="Contraseña" required>
+                        <input type="password" placeholder="Confirmar contraseña" required>
+                        <button type="submit" class="btn-primary">Registrarse</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>📍 Ubicaciones</h3>
+                    <div class="location">
+                        <p class="location-name">Cochabamba - Centro</p>
+                        <p class="location-address">Av. Heroínas #234</p>
+                        <p class="location-phone">📱 76543210</p>
+                    </div>
+                    <div class="location">
+                        <p class="location-name">Cochabamba - Norte</p>
+                        <p class="location-address">Zona Alalay, Calle 5 #890</p>
+                        <p class="location-phone">📱 71234567</p>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="mi-cuenta.html">Mi Cuenta</a></li>
+                        <li><a href="tienda.html">Carrito</a></li>
+                        <li><a href="tienda.html">Ofertas</a></li>
+                        <li><a href="blog.html">Preguntas Frecuentes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Información</h3>
+                    <ul>
+                        <li><a href="sobre-nosotros.html">Sobre Nosotras</a></li>
+                        <li><a href="tienda.html">Ingredientes Naturales</a></li>
+                        <li><a href="tienda.html">Envíos</a></li>
+                        <li><a href="tienda.html">Términos y Condiciones</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Síguenos 💕</h3>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">📘</a>
+                        <a href="#" class="social-icon">📷</a>
+                        <a href="#" class="social-icon">🎵</a>
+                    </div>
+                    <p class="social-handle">@jabonespop.bo</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Todos los derechos reservados - Jabones POP | Hecho con 💕 por Daniela y Estef</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/59176543210" class="whatsapp-float" target="_blank">💬</a>
+    <!-- Modal Carrito -->
+    <div id="cartModal" class="cart-modal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.4);z-index:9999;justify-content:center;align-items:center;">
+        <div style="background:#fff;padding:30px 20px;border-radius:20px;max-width:400px;width:90%;position:relative;">
+            <button id="closeCartModal" style="position:absolute;top:10px;right:10px;font-size:22px;background:none;border:none;cursor:pointer;">&times;</button>
+            <h2 class="section-title gradient-text">🛒 Tu Carrito</h2>
+            <div id="cartModalContainer"></div>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>

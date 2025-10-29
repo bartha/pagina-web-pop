@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finalizar Compra | Jabones POP</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <style>
+    body {
+      font-family: 'Montserrat', 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #fce4ec 0%, #e1f5fe 50%, #f3e5f5 100%);
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+    }
+    .checkout-header {
+      background: linear-gradient(90deg, #40C4D4 0%, #FF6B9D 100%);
+      color: white;
+      padding: 30px 0 20px 0;
+      text-align: center;
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      border-radius: 0 0 40px 40px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+    .checkout-container {
+      max-width: 500px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 40px 30px 30px 30px;
+      border-radius: 30px;
+      box-shadow: 0 10px 30px rgba(255,107,157,0.10);
+      position: relative;
+    }
+    .checkout-container h2 {
+      color: #e91e63;
+      font-size: 2rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .resumen {
+      background: linear-gradient(90deg, #fce4ec 60%, #e1f5fe 100%);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 30px;
+      box-shadow: 0 2px 8px rgba(233,30,99,0.07);
+    }
+    .resumen-title {
+      color: #a84ff0;
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      font-weight: 700;
+      text-align: left;
+    }
+    .resumen-list {
+      margin-bottom: 10px;
+    }
+    .resumen-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #eee;
+      padding: 8px 0;
+      color: #333;
+      font-size: 1.1rem;
+    }
+    .resumen-total {
+      font-weight: bold;
+      color: #e91e63;
+      font-size: 1.2rem;
+      text-align: right;
+      margin-top: 15px;
+    }
+    form label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+      color: #a84ff0;
+    }
+    form input, form select, form textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 18px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 16px;
+      background: #f7f7fa;
+      color: #333;
+      font-family: 'Montserrat', sans-serif;
+    }
+    button[type="submit"] {
+      background: linear-gradient(90deg, #e91e63, #a84ff0);
+      border: none;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 15px 30px;
+      border-radius: 30px;
+      cursor: pointer;
+      width: 100%;
+      transition: 0.3s;
+      box-shadow: 0 2px 8px rgba(168,79,240,0.08);
+      margin-top: 10px;
+    }
+    button[type="submit"]:hover {
+      transform: scale(1.05);
+      background: linear-gradient(90deg, #a84ff0, #e91e63);
+    }
+    #mensaje-exito {
+      display: none;
+      text-align: center;
+      background: #e7ffe7;
+      color: #1b7e1b;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 20px;
+      font-size: 1.1rem;
+    }
+    .volver {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: #666;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+    .volver:hover {
+      color: #e91e63;
+    }
+    @media (max-width: 600px) {
+      .checkout-container {
+        padding: 20px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <script>
+    // Tema claro/oscuro funcional y pequeño
+    document.addEventListener('DOMContentLoaded', function() {
+      const btnTema = document.getElementById('btnTema');
+      const body = document.body;
+      function aplicarTema() {
+        const tema = localStorage.getItem('pop_tema') || 'claro';
+        if (tema === 'oscuro') {
+          body.classList.add('tema-oscuro');
+          btnTema.innerHTML = '<i class="fas fa-sun"></i>';
+        } else {
+          body.classList.remove('tema-oscuro');
+          btnTema.innerHTML = '<i class="fas fa-moon"></i>';
+        }
+      }
+      btnTema.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const actual = localStorage.getItem('pop_tema') || 'claro';
+        localStorage.setItem('pop_tema', actual === 'claro' ? 'oscuro' : 'claro');
+        aplicarTema();
+      });
+      aplicarTema();
+    });
+  </script>
+  <script>
+    // Tema claro/oscuro funcional
+    document.addEventListener('DOMContentLoaded', function() {
+      const btnTema = document.getElementById('btnTema');
+      const body = document.body;
+      function aplicarTema() {
+        const tema = localStorage.getItem('pop_tema') || 'claro';
+        if (tema === 'oscuro') {
+          body.classList.add('tema-oscuro');
+          btnTema.innerHTML = '<i class="fas fa-sun"></i> Claro';
+        } else {
+          body.classList.remove('tema-oscuro');
+          btnTema.innerHTML = '<i class="fas fa-moon"></i> Oscuro';
+        }
+      }
+      btnTema.addEventListener('click', function() {
+        const actual = localStorage.getItem('pop_tema') || 'claro';
+        localStorage.setItem('pop_tema', actual === 'claro' ? 'oscuro' : 'claro');
+        aplicarTema();
+      });
+      aplicarTema();
+    });
+  </script>
+  <!-- Botón de tema claro/oscuro en la parte superior izquierda -->
+  <!-- Botón de tema claro/oscuro en la parte superior izquierda, pequeño y funcional -->
+  <div id="tema-container" style="position:fixed;top:14px;left:14px;z-index:9999;">
+    <button id="btnTema" style="background:#fff;color:#333;border:1.5px solid #e91e63;border-radius:50%;padding:6px 10px;font-size:1em;font-weight:bold;cursor:pointer;box-shadow:0 2px 8px #e91e6322;width:36px;height:36px;display:flex;align-items:center;justify-content:center;">
+      <i class="fas fa-moon"></i>
+    </button>
+  </div>
+  <script>
+    // Tema claro/oscuro funcional y pequeño
+    document.addEventListener('DOMContentLoaded', function() {
+      const btnTema = document.getElementById('btnTema');
+      const body = document.body;
+      function aplicarTema() {
+        const tema = localStorage.getItem('pop_tema') || 'claro';
+        if (tema === 'oscuro') {
+          body.classList.add('tema-oscuro');
+          btnTema.innerHTML = '<i class="fas fa-sun"></i>';
+        } else {
+          body.classList.remove('tema-oscuro');
+          btnTema.innerHTML = '<i class="fas fa-moon"></i>';
+        }
+      }
+      btnTema.addEventListener('click', function() {
+        const actual = localStorage.getItem('pop_tema') || 'claro';
+        localStorage.setItem('pop_tema', actual === 'claro' ? 'oscuro' : 'claro');
+        aplicarTema();
+      });
+      aplicarTema();
+    });
+  </script>
+  <div class="checkout-header">
+    POP • Jabones Artesanales
+  </div>
+  <div class="checkout-container">
+    <h2>Finalizar Compra</h2>
+    <div class="resumen" id="resumen">
+      <div class="resumen-title">Resumen del Pedido</div>
+      <div class="resumen-list" id="lista-productos"></div>
+      <div class="resumen-total" id="total"></div>
+    </div>
+    <form id="form-compra">
+      <label for="nombre">Nombre completo</label>
+      <input type="text" id="nombre" required>
+      <label for="email">Correo electrónico</label>
+      <input type="email" id="email" required>
+      <label for="telefono">Teléfono</label>
+      <input type="tel" id="telefono" required>
+      <label for="direccion">Dirección de entrega</label>
+      <textarea id="direccion" rows="3" required></textarea>
+      <label for="metodo">Método de pago</label>
+      <select id="metodo" required>
+        <option value="Transferencia bancaria">Transferencia bancaria</option>
+        <option value="Pago con QR">Pago con QR</option>
+        <option value="Efectivo al recibir">Efectivo al recibir</option>
+      </select>
+      <button type="submit">Confirmar Pedido</button>
+    </form>
+    <div id="mensaje-exito">✅ ¡Pedido enviado con éxito! Te contactaremos pronto 💌</div>
+    <a href="index.html" class="volver">← Volver al inicio</a>
+  </div>
+  <script>
+    // Inicializar EmailJS
+    (function() {
+      emailjs.init("YrctSMKnNQKpn3dHJ"); // Public Key real
+    })();
+    // Mostrar productos del carrito
+    const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+    const lista = document.getElementById('lista-productos');
+    const totalEl = document.getElementById('total');
+    let total = 0;
+    if (carrito.length === 0) {
+      lista.innerHTML = '<p style="color:#e91e63;text-align:center;">No hay productos en tu pedido.</p>';
+      totalEl.textContent = '';
+    } else {
+      carrito.forEach(p => {
+        if (p && p.name && p.price) {
+          const item = document.createElement('div');
+          item.classList.add('resumen-item');
+          item.innerHTML = `<span>${p.name}</span><span>${p.price}</span>`;
+          lista.appendChild(item);
+          let precioNum = parseFloat(p.price.replace(/[^\d.]/g, ''));
+          total += isNaN(precioNum) ? 0 : precioNum;
+        }
+      });
+      totalEl.textContent = `Total: Bs.${total.toFixed(2)}`;
+    }
+    // Enviar pedido por EmailJS
+    document.getElementById('form-compra').addEventListener('submit', function(e) {
+      e.preventDefault();
+      // Validaciones
+      const nombre = document.getElementById('nombre').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const telefono = document.getElementById('telefono').value.trim();
+      const direccion = document.getElementById('direccion').value.trim();
+      const metodo = document.getElementById('metodo').value;
+      let errores = [];
+      if (!nombre || /\d/.test(nombre)) {
+        errores.push('El nombre no debe contener números y no puede estar vacío.');
+      }
+      if (!email || !email.includes('@')) {
+        errores.push('El correo debe contener un @ y no puede estar vacío.');
+      }
+      if (!telefono || !/^\d{7,}$/.test(telefono)) {
+        errores.push('El teléfono debe tener al menos 7 dígitos y solo números.');
+      }
+      if (!direccion) {
+        errores.push('La dirección no puede estar vacía.');
+      }
+      // Mostrar errores si existen
+      if (errores.length > 0) {
+        alert('Por favor corrige los siguientes errores:\n' + errores.join('\n'));
+        return;
+      }
+      const datos = {
+        nombre,
+        email,
+        telefono,
+        direccion,
+        metodo,
+        total: `Bs.${total.toFixed(2)}`,
+        mensaje: carrito.map(p => `${p.name} - ${p.price}`).join('\n')
+      };
+      emailjs.send("service_31pwj5e", "template_hi5qvjh", datos)
+        .then(() => {
+          document.getElementById('mensaje-exito').style.display = 'block';
+          localStorage.removeItem('carrito');
+          document.getElementById('form-compra').reset();
+          lista.innerHTML = '';
+          totalEl.textContent = '';
+        })
+        .catch((error) => {
+          alert('❌ Error al enviar el pedido: ' + error.text);
+        });
+    });
+  </script>
+</body>
+</html>
